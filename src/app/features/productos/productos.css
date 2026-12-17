@@ -1,0 +1,43 @@
+.vmt-tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--vmt-bg);border-radius:8px}
+.vmt-tabs button{background:transparent;color:#45536a}
+.vmt-tabs button.activo{background:#fff;color:var(--vmt-ink)}
+.fila{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;width:100%;border-top:1px solid var(--vmt-border);padding-top:16px}
+.toast{position:fixed;right:24px;bottom:24px;display:flex;gap:16px;align-items:center;padding:14px 20px;background:#fff;border:1px solid #b9efdc;border-radius:var(--vmt-radius);box-shadow:0 8px 24px #0002}
+.barra {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .barra {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.nuevo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f2744;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.nuevo:hover:not(:disabled) {
+  background: #16335b;
+}

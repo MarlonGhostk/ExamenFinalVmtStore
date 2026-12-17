@@ -1,0 +1,18 @@
+.volver{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;font-size:14px;margin-bottom:24px}
+.ficha{display:grid;grid-template-columns:1fr 1fr}
+.ficha .vmt-product-image{aspect-ratio:auto;min-height:420px}
+.info{padding:40px;min-width:0}
+.ficha h2.nombre{font-size:34px;color:var(--vmt-navy);margin:24px 0}
+.bloque{border-top:1px solid #edf0f3;padding:22px 0}
+.cifras{display:flex;flex-wrap:wrap;gap:24px 56px}
+.cifras>div{display:flex;flex-direction:column;gap:6px}
+.precio{font-size:36px}
+.stock{font-size:20px}
+h3{margin:0 0 10px}
+.datos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin:0;padding-top:24px;border-top:1px solid #edf0f3}
+.datos div{display:grid;grid-template-columns:auto auto;column-gap:12px;color:var(--vmt-muted)}
+.datos app-icono{grid-row:span 2}
+.datos dt{font-size:12px}
+.datos dd{margin:0;color:var(--vmt-ink)}
+.nota{background:var(--vmt-surface);border:1px solid var(--vmt-border);border-radius:var(--vmt-radius);padding:18px 24px;color:var(--vmt-muted)}
+@media(max-width:900px){.ficha{grid-template-columns:minmax(0,1fr)}.ficha .vmt-product-image{min-height:260px}.info{padding:20px}}

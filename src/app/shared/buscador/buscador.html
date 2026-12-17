@@ -1,0 +1,7 @@
+<app-icono nombre="buscar" tamano="16" />
+<input
+  type="search"
+  [attr.aria-label]="etiqueta()"
+  [placeholder]="placeholder()"
+  [value]="valor()"
+  (input)="actualizar($event)">

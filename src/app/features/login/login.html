@@ -1,0 +1,33 @@
+<div class="pantalla">
+<form #loginForm="ngForm" (ngSubmit)="ingresar()">
+  <h1 class="vmt-page-title">VMT Store · Iniciar sesión</h1>
+  @if (aviso) {
+    <p role="alert">{{ aviso }}</p>
+  }
+  <label>Correo
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      #emailControl="ngModel"
+      placeholder="correo@ejemplo.com"
+      required
+      email>
+  </label>
+  @if (emailControl.invalid && (emailControl.touched || loginForm.submitted)) {
+    <p role="alert">Ingresa un correo válido.</p>
+  }
+  <label>Contraseña
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      #passwordControl="ngModel"
+      required>
+  </label>
+  @if (passwordControl.invalid && (passwordControl.touched || loginForm.submitted)) {
+    <p role="alert">La contraseña es obligatoria.</p>
+  }
+  <button type="submit" class="vmt-primary" [disabled]="loginForm.invalid || cargando">Ingresar</button>
+  <p class="muted" aria-live="polite">{{ mensajeEstado }}</p>
+</form></div>

@@ -1,0 +1,6 @@
+:host{display:flex;flex-direction:column;min-width:0}
+.vmt-product-card{flex:1;transition:border-color .2s}
+.vmt-product-card:hover{border-color:#aab4c0}
+.vmt-product-image img{transition:transform .35s ease}
+.vmt-product-card:hover img{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.vmt-product-image img{transition:none}}

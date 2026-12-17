@@ -1,0 +1,11 @@
+<div class="caja" [class.error]="tipo === 'error'" [attr.role]="tipo === 'error' ? 'alert' : 'status'">
+  @if (tipo === 'cargando') {
+    <span class="giro" aria-hidden="true"></span>
+  } @else {
+    <span class="icono"><app-icono [nombre]="tipo" /></span>
+  }
+  <p>{{ mensaje }}</p>
+  @if (tipo === 'error') {
+    <button type="button" class="vmt-outline" (click)="reintentar.emit()">Reintentar conexión</button>
+  }
+</div>

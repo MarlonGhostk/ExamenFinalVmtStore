@@ -1,0 +1,44 @@
+<section class="vmt-page" aria-label="Configuración">
+  <div class="vmt-toolbar">
+    <div>
+      <h2>Catálogo de categorías</h2>
+      <span class="vmt-meta">Administra la disponibilidad local de las categorías del catálogo VMT Store.</span>
+    </div>
+    <div class="vmt-tabs" role="group" aria-label="Filtrar por estado">
+      @for (f of filtros; track f) {
+        <button type="button" [class.activo]="filtroEstado === f" [attr.aria-pressed]="filtroEstado === f" (click)="filtroEstado = f">{{ f }}</button>
+      }
+    </div>
+  </div>
+  @if (cargando) {
+    <app-estado tipo="cargando" mensaje="Cargando categorías..." />
+  } @else if (error) {
+    <app-estado tipo="error" [mensaje]="error" (reintentar)="cargar()" />
+  } @else if (filtradas.length === 0) {
+    <app-estado mensaje="No hay categorías para este filtro." />
+  } @else {
+    <div class="vmt-grid">
+      @for (cat of filtradas; track cat.id) {
+        <article class="vmt-category-card">
+          <div class="vmt-card-top">
+            <span class="vmt-category-icon" aria-hidden="true"><app-icono nombre="carpeta" /></span>
+            @if (cat.active) {
+              <span class="vmt-badge vmt-badge--active"><span aria-hidden="true">✓</span> Activo</span>
+            } @else {
+              <span class="vmt-badge vmt-badge--inactive"><span aria-hidden="true">Ⅱ</span> Inactivo</span>
+            }
+          </div>
+          <h2>{{ cat.name }}</h2>
+          <div class="vmt-category-footer">
+            <span class="vmt-meta">
+              {{ contarProductos(cat) }} {{ contarProductos(cat) === 1 ? 'producto asociado' : 'productos asociados' }}
+            </span>
+            <button type="button" class="vmt-outline" (click)="cambiarEstado(cat)">
+              {{ cat.active ? 'Marcar inactiva' : 'Marcar activa' }}
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

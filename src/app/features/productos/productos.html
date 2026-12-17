@@ -1,0 +1,55 @@
+<section class="vmt-page" aria-label="Productos">
+  <div class="vmt-toolbar">
+    <div class="barra">
+      <app-buscador [(valor)]="busqueda" etiqueta="Buscar productos"
+      placeholder="Buscar producto por nombre, categoría o SKU..." />
+      <button
+      type="button"
+      class="nuevo"
+      [disabled]="cargando || !!error || categorias.length === 0"
+      (click)="modalAbierto = true">
+      <app-icono nombre="mas" tamano="16" />
+      <span>Nuevo producto</span>
+      </button>
+    </div>
+    <div class="fila">
+      <div class="vmt-tabs" role="group" aria-label="Filtrar por categoría">
+        <button type="button" [class.activo]="categoriaFiltro === 0" (click)="categoriaFiltro = 0">Todas</button>
+        @for (cat of categorias; track cat.id) {
+          <button type="button" [class.activo]="categoriaFiltro === cat.id" (click)="categoriaFiltro = cat.id">{{ cat.name }}</button>
+        }
+      </div>
+      <span class="vmt-meta">{{ filtrados.length }} {{ filtrados.length === 1 ? 'producto' : 'productos' }} en catálogo</span>
+    </div>
+  </div>
+
+  @if (cargando) {
+    <app-estado tipo="cargando" mensaje="Cargando productos..." />
+  } @else if (error) {
+    <app-estado tipo="error" [mensaje]="error" (reintentar)="cargar()" />
+  } @else if (filtrados.length === 0) {
+    <app-estado [mensaje]="busqueda.trim() ? 'No se encontraron productos.' : 'No hay productos disponibles.'" />
+  } @else {
+    <div class="vmt-grid">
+      @for (item of filtrados; track item.id) {
+        <app-tarjeta
+          [producto]="item"
+          [categoriaNombre]="nombreCategoria(item)"
+          (verDetalle)="irADetalle($event)" />
+      }
+    </div>
+  }
+
+  @if (aviso) {
+    <div class="toast" role="status">
+      {{ aviso }}
+      <button type="button" class="vmt-outline" aria-label="Cerrar aviso" (click)="aviso = ''">×</button>
+    </div>
+  }
+
+  <app-modal
+    [abierto]="modalAbierto"
+    [categorias]="categorias"
+    (guardar)="agregarProducto($event)"
+    (cerrar)="modalAbierto = false" />
+</section>

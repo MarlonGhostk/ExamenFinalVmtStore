@@ -1,0 +1,38 @@
+<section class="vmt-page" aria-label="Vendedores">
+  <div class="vmt-toolbar">
+    <app-buscador [(valor)]="busqueda" etiqueta="Buscar vendedores"
+    placeholder="Buscar vendedor por nombre..." />
+    <div class="vmt-toolbar-end">
+      {{ filtrados.length }} {{ filtrados.length === 1 ? 'vendedor' : 'vendedores' }} en equipo
+    </div>
+  </div>
+  @if (cargando) {
+    <app-estado tipo="cargando" mensaje="Cargando vendedores..." />
+  } @else if (error) {
+    <app-estado tipo="error" [mensaje]="error" (reintentar)="cargar()" />
+  } @else if (filtrados.length === 0) {
+    <app-estado [mensaje]="busqueda.trim() ? 'No se encontraron vendedores.' : 'No hay vendedores disponibles.'" />
+  } @else {
+    <div class="vmt-grid">
+      @for (v of filtrados; track v.id) {
+        <article class="vmt-seller-card" [class.vmt-is-inactive]="!v.active">
+          <div class="vmt-seller-head">
+            <span class="vmt-avatar">{{ iniciales(v.name) }}</span>
+            <div class="vmt-seller-name">
+              <h2>{{ v.name }}</h2>
+            </div>
+            @if (v.active) {
+              <span class="vmt-badge vmt-badge--active"><span aria-hidden="true">✓</span> Activo</span>
+            } @else {
+              <span class="vmt-badge vmt-badge--inactive"><span aria-hidden="true">Ⅱ</span> Inactivo</span>
+            }
+          </div>
+          <div class="vmt-contact">
+            <p><app-icono nombre="correo" /><span>{{ v.email }}</span></p>
+            <p><app-icono nombre="telefono" /><span>{{ v.phone || '—' }}</span></p>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

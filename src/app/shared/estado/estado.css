@@ -1,0 +1,6 @@
+.caja{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:56px 24px;background:var(--vmt-surface);border:1px solid var(--vmt-border);border-radius:var(--vmt-radius);color:var(--vmt-muted)}
+.error{border-color:#fbd0d0}
+.icono{font-size:24px;padding:14px;border-radius:12px;background:var(--vmt-bg)}
+.error .icono{background:#fff0f0;color:#d40000}
+.giro{width:28px;height:28px;border-radius:50%;border:3px solid var(--vmt-border);border-top-color:var(--vmt-navy);animation:girar .8s linear infinite}
+@keyframes girar{to{transform:rotate(1turn)}}

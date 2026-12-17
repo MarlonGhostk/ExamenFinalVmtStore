@@ -1,0 +1,49 @@
+<section class="vmt-page" aria-label="Clientes">
+  <div class="vmt-toolbar">
+    <app-buscador [(valor)]="busqueda" etiqueta="Buscar clientes"
+    placeholder="Buscar cliente por nombre..." />
+    <div class="vmt-toolbar-end">
+      <span>
+        <strong>{{ activos }}</strong> {{ activos === 1 ? 'activo' : 'activos' }}
+        <span class="vmt-dot">·</span>
+        <strong>{{ inactivos }}</strong> {{ inactivos === 1 ? 'inactivo' : 'inactivos' }}
+      </span>
+    </div>
+  </div>
+  @if (cargando) {
+    <app-estado tipo="cargando" mensaje="Cargando clientes..." />
+  } @else if (error) {
+    <app-estado tipo="error" [mensaje]="error" (reintentar)="cargar()" />
+  } @else if (filtrados.length === 0) {
+    <app-estado [mensaje]="busqueda.trim() ? 'No se encontraron clientes.' : 'No hay clientes disponibles.'" />
+  } @else {
+    <div class="vmt-table-wrap">
+      <table class="vmt-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo electrónico</th>
+            <th>Teléfono</th>
+            <th class="vmt-status-cell">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of filtrados; track c.id) {
+            <tr [class.vmt-is-inactive]="!c.active">
+              <td class="vmt-person-name">{{ c.name }}</td>
+              <td class="vmt-email">{{ c.email }}</td>
+              <td>{{ c.phone || '—' }}</td>
+              <td class="vmt-status-cell">
+                @if (c.active) {
+                  <span class="vmt-badge vmt-badge--active"><span aria-hidden="true">✓</span> Activo</span>
+                } @else {
+                  <span class="vmt-badge vmt-badge--inactive"><span aria-hidden="true">Ⅱ</span> Inactivo</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

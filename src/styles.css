@@ -1,0 +1,73 @@
+:root{font-family:Arial,sans-serif;color:#18243a;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}header,main,aside{padding:24px}header{background:#162b49;color:white}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:inherit}main{max-width:1100px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card,form{background:white;border:1px solid #dce3ed;border-radius:12px;padding:20px}.image{height:140px;background:#e8edf4;border-radius:8px;display:grid;place-items:center;color:#52647a}button{background:#2456a4;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5}input,select{padding:10px;border:1px solid #bcc8da;border-radius:6px;width:100%;margin:8px 0 16px}label{display:block}table{width:100%;border-collapse:collapse;background:white}td,th{padding:14px;text-align:left;border-bottom:1px solid #dce3ed}.muted{color:#52647a}.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:16px}.toolbar input{margin:0}dialog{border:1px solid #dce3ed;border-radius:12px;max-width:460px;width:90%}
+.store-navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.store-navbar nav{display:flex;gap:8px;flex-wrap:wrap}.store-navbar nav button,.store-navbar .logout{background:transparent;border:1px solid #ffffff55}.store-navbar nav button:hover,.store-navbar .logout:hover{background:#ffffff20}
+
+/* VMT Store: sistema visual compartido por las pantallas del examen. */
+:root{--vmt-bg:#f2f4f7;--vmt-surface:#fff;--vmt-border:#e1e5ea;--vmt-ink:#101d2e;--vmt-muted:#748195;--vmt-navy:#102a43;--vmt-green:#087c60;--vmt-radius:12px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--vmt-bg);color:var(--vmt-ink)}
+.vmt-page{padding:24px 16px 32px;max-width:1440px;margin:0 auto;font-size:14px;line-height:1.45}
+.vmt-page-title{font-size:20px;font-weight:650;line-height:1.3;margin:0 0 24px}
+.vmt-page h2{font-size:16px;font-weight:650;line-height:1.35;margin:0}
+.vmt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--vmt-surface);border:1px solid var(--vmt-border);border-radius:var(--vmt-radius);padding:20px;margin-bottom:24px}
+.vmt-search{display:flex;align-items:center;gap:10px;width:230px;max-width:100%;min-width:0;border:1px solid var(--vmt-border);border-radius:8px;padding:0 12px;color:var(--vmt-muted);background:#fff}
+.vmt-search>span{font-size:22px;line-height:1}
+.vmt-search input{border:0;background:transparent;margin:0;padding:11px 0;min-width:0;width:100%;font:inherit;color:var(--vmt-ink);outline:none}
+.vmt-search:focus-within{outline:2px solid #a9c3da;outline-offset:1px}
+.vmt-search input::placeholder{color:#8794a5}
+.vmt-toolbar-end{display:flex;align-items:center;gap:12px;color:var(--vmt-muted);font-size:12px;margin-left:auto}
+.vmt-toolbar-end strong{color:var(--vmt-ink);font-weight:600}
+.vmt-dot{margin:0 6px;color:#c8cfd8}
+.vmt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.vmt-product-card,.vmt-seller-card,.vmt-category-card{border:1px solid var(--vmt-border);border-radius:var(--vmt-radius);background:var(--vmt-surface);min-width:0;overflow:hidden}
+.vmt-product-card{display:flex;flex-direction:column}
+.vmt-product-image{position:relative;aspect-ratio:4/3;background:#e7eaed;display:grid;place-items:center;overflow:hidden;color:var(--vmt-muted)}
+.vmt-product-image img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.vmt-product-image img[hidden]{display:none}
+.vmt-image-placeholder{font-size:13px}
+.vmt-product-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.vmt-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vmt-meta{font-size:12px;color:var(--vmt-muted);line-height:1.4}
+.vmt-product-body h2{margin:4px 0 20px}
+.vmt-product-stats{display:flex;justify-content:space-between;align-items:flex-start;border-top:1px solid #edf0f3;padding-top:14px;margin-top:auto;margin-bottom:18px;gap:10px}
+.vmt-product-stats>div{display:flex;flex-direction:column;gap:3px}
+.vmt-stock{align-items:flex-end;text-align:right}
+.vmt-price{font-size:20px;font-weight:750;color:var(--vmt-navy);letter-spacing:-.4px}
+.vmt-badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;line-height:1.4}
+.vmt-badge>span{border:1px solid currentColor;border-radius:50%;width:12px;height:12px;display:inline-grid;place-items:center;font-size:9px;line-height:1}
+.vmt-badge--active{background:#e9faf3;border-color:#b9efdc;color:var(--vmt-green)}
+.vmt-badge--inactive{background:#f0f3f6;border-color:#dfe5ec;color:#657489}
+.vmt-badge--warning{background:#fff8e6;border-color:#f8e0a2;color:#9b5b0a}
+.vmt-primary,.vmt-outline{font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:10px 16px;cursor:pointer}
+.vmt-primary{background:var(--vmt-navy);color:white;border:1px solid var(--vmt-navy)}
+.vmt-primary:hover:not(:disabled){background:#204560}
+.vmt-primary:disabled{opacity:.45;cursor:not-allowed}
+.vmt-detail-button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:auto}
+.vmt-outline{background:white;color:#45536a;border:1px solid var(--vmt-border);padding:5px 10px;font-size:12px;font-weight:500}
+.vmt-outline:hover{background:#f4f6f8}
+.vmt-table-wrap{background:white;border:1px solid var(--vmt-border);border-radius:var(--vmt-radius);overflow:auto}
+.vmt-table{width:100%;min-width:660px;border-collapse:collapse;background:white;font-size:13px}
+.vmt-table th{background:#f8f9fb;color:#4a596e;font-size:12px;font-weight:650;letter-spacing:.1px}
+.vmt-table th,.vmt-table td{padding:16px 20px;border-bottom:1px solid #edf0f3;text-align:left;vertical-align:middle}
+.vmt-table tbody tr:last-child td{border-bottom:0}
+.vmt-table .vmt-status-cell{text-align:right}
+.vmt-table .vmt-person-name{font-weight:600;color:var(--vmt-ink)}
+.vmt-email,.vmt-contact p:first-child{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+.vmt-table tr.vmt-is-inactive{background:#f7f9fb;color:#8b98a9}
+.vmt-table tr.vmt-is-inactive .vmt-person-name{color:#657489}
+.vmt-seller-card{padding:20px}
+.vmt-seller-head{display:flex;align-items:center;gap:12px;min-width:0;padding-bottom:20px;border-bottom:1px solid #edf0f3}
+.vmt-avatar{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;background:var(--vmt-navy);color:white;font-weight:700}
+.vmt-seller-name{flex:1;min-width:0}
+.vmt-seller-name h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vmt-contact{display:grid;gap:6px;padding-top:15px;color:#637186;font-size:12px}
+.vmt-contact p{display:flex;align-items:center;gap:9px;margin:0;min-width:0}
+.vmt-contact p>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vmt-contact p>span:first-child{color:#91a0b3;font-size:16px}
+.vmt-seller-card.vmt-is-inactive{background:#f8fafb;color:#657489}
+.vmt-is-inactive .vmt-avatar{background:#edf1f5;color:#8995a7}
+.vmt-is-inactive .vmt-contact{color:#93a0b1}
+.vmt-category-card{padding:20px;display:flex;flex-direction:column;gap:18px;min-height:205px}
+.vmt-category-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:#f2f4f7;color:var(--vmt-navy);font-size:22px}
+.vmt-category-footer{border-top:1px solid #edf0f3;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.vmt-filter{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--vmt-muted)}
+.vmt-filter select{width:auto;margin:0;padding:8px 12px;font:inherit;background:#fff;border:1px solid var(--vmt-border);border-radius:8px}
+@media(max-width:900px){.vmt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.vmt-grid{grid-template-columns:minmax(0,1fr)}.vmt-page{padding:16px 12px}.vmt-toolbar{padding:14px}.vmt-search{width:100%}.vmt-toolbar-end{margin-left:0}.vmt-product-body,.vmt-seller-card,.vmt-category-card{padding:16px}}

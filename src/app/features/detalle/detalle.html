@@ -1,0 +1,56 @@
+<section class="vmt-page" aria-label="Detalle del producto">
+<button type="button" class="vmt-outline volver" routerLink="/productos"><app-icono nombre="volver" /> Volver al listado de productos</button>
+
+@if (cargando) {
+  <app-estado tipo="cargando" mensaje="Cargando producto..." />
+} @else if (error) {
+  <app-estado tipo="error" [mensaje]="error" (reintentar)="ngOnInit()" />
+} @else if (!producto) {
+  <app-estado mensaje="No se encontró el producto solicitado." />
+} @else {
+  <article class="vmt-product-card ficha">
+    <div class="vmt-product-image">
+      @if (imagenSrc && !imagenConError) {
+        <img [src]="imagenSrc" [alt]="producto.name" (error)="imagenConError = true">
+      } @else {
+        <span class="vmt-image-placeholder">Imagen no disponible</span>
+      }
+    </div>
+    <div class="info">
+      <div class="vmt-card-top">
+        <span class="vmt-meta">{{ categoria }} · {{ codigo }}</span>
+        <span [class]="producto.active ? 'vmt-badge vmt-badge--active' : 'vmt-badge vmt-badge--inactive'">
+          <span aria-hidden="true">{{ producto.active ? '✓' : 'Ⅱ' }}</span> {{ producto.active ? 'Activo' : 'Inactivo' }}
+        </span>
+      </div>
+      <h2 class="nombre">{{ producto.name }}</h2>
+      <div class="bloque cifras">
+        <div>
+          <span class="vmt-meta">Precio unitario</span>
+          <strong class="vmt-price precio">{{ producto.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+        </div>
+        <div>
+          <span class="vmt-meta">Existencias en inventario</span>
+          <strong class="stock">
+            @if (producto.stock > 0) {
+              {{ producto.stock }} {{ producto.stock === 1 ? 'unidad disponible' : 'unidades disponibles' }}
+            } @else {
+              Agotado
+            }
+          </strong>
+        </div>
+      </div>
+      <div class="bloque">
+        <h3 class="vmt-meta">Descripción del producto</h3>
+        <p>{{ producto.description || 'Sin descripción' }}</p>
+      </div>
+      <dl class="datos">
+        <div><app-icono nombre="etiqueta" /><dt>Categoría</dt><dd>{{ categoria }}</dd></div>
+        <div><app-icono nombre="productos" /><dt>Disponibilidad</dt><dd>{{ producto.stock > 0 ? 'Entrega inmediata' : 'Sin existencias' }}</dd></div>
+        <div><app-icono nombre="calendario" /><dt>Registro local</dt><dd>Actualizado hoy</dd></div>
+      </dl>
+    </div>
+  </article>
+  <p class="nota">Vista de detalle alimentada desde el catálogo de productos.</p>
+}
+</section>

@@ -1,0 +1,3 @@
+.vmt-tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--vmt-bg);border-radius:8px}
+.vmt-tabs button{background:transparent;color:#45536a}
+.vmt-tabs button.activo{background:#fff;color:var(--vmt-ink)}

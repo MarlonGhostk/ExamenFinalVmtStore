@@ -1,0 +1,7 @@
+.vmt-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.vmt-table tbody tr:hover {
+  background: #f1f4f8;
+}

@@ -1,0 +1,7 @@
+.vmt-seller-card {
+  transition: border-color 0.2s;
+}
+
+.vmt-seller-card:hover {
+  border-color: #aab4c0;
+}
